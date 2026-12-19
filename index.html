@@ -765,7 +765,7 @@
     <canvas id="visualizer" width="56" height="18"></canvas>
     <div class="track" id="trackName">Артур Додепович - Если Хочешь Депнуть</div>
     <div class="time" id="trackTime">0:00 / 2:38</div>
-    <button id="musicToggle" onclick="toggleMusic()">⏸</button>
+    <button id="musicToggle" onclick="toggleMusic()">▶</button>
     <button class="nav-btn" onclick="nextTrack()">⏭</button>
     <div class="volume-box">
         <span>🔊</span>
@@ -773,7 +773,7 @@
     </div>
 </div>
 
-<audio id="bgAudio" src="music.m4a" autoplay crossorigin="anonymous"></audio>
+<audio id="bgAudio" src="music.m4a" crossorigin="anonymous"></audio>
 <script>
     const audio = document.getElementById('bgAudio');
     const toggleBtn = document.getElementById('musicToggle');
@@ -915,15 +915,14 @@
     });
     audio.addEventListener('pause', updateUI);
 
-    function startAudio() {
+    document.addEventListener('click', function startOnce() {
         audio.volume = parseFloat(volumeSlider.value);
         initAudioAnalyzer();
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        audio.play().then(updateUI).catch(() => {});
-    }
+        document.removeEventListener('click', startOnce);
+    }, { once: true });
 
-    document.addEventListener('click', startAudio, { once: true });
-    window.addEventListener('load', startAudio);
+    updateUI();
 </script>
 
 </body>
