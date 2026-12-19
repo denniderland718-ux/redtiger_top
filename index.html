@@ -42,6 +42,16 @@
         pointer-events: none;
     }
 
+    #bgVideo {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        z-index: -3;
+        display: none;
+    }
+
     .glow {
         position: fixed;
         width: 500px;
@@ -168,6 +178,18 @@
 
     .hero-socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .hero-socials .btn-social { padding: 12px 24px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn-deputat {
+        background: linear-gradient(135deg, #ff4b4b, #b91c1c);
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn-deputat:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(255, 75, 75, 0.55);
+    }
+    .btn-deputat.active {
+        box-shadow: 0 0 20px rgba(255, 75, 75, 0.7);
+        outline: 2px solid #fff;
+    }
 
     .glass {
         background: rgba(255, 255, 255, 0.05);
@@ -416,6 +438,68 @@
         line-height: 1.6;
     }
 
+    .media-switch {
+        display: inline-flex;
+        background: rgba(14, 16, 40, 0.5);
+        border: 1px solid rgba(120, 110, 255, 0.28);
+        border-radius: 999px;
+        padding: 4px;
+        gap: 4px;
+        margin-top: 20px;
+    }
+    .media-switch button {
+        background: transparent;
+        border: none;
+        color: rgba(210, 210, 255, 0.65);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .media-switch button.active {
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(91, 75, 255, 0.4);
+    }
+
+    .video-wrap {
+        margin-top: 20px;
+        padding: 18px;
+    }
+    .video-frame {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: none;
+        border-radius: 14px;
+        display: block;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+
+    .video-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+    .video-controls button {
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        border: none;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-controls button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(91, 75, 255, 0.5);
+    }
+
     .music-bar {
         position: fixed;
         left: 50%;
@@ -553,6 +637,13 @@
 </head>
 <body>
 
+<iframe id="bgVideo"
+        src="https://www.youtube.com/embed/eNPBIeTITJM?autoplay=0&mute=1&controls=0&loop=1&playlist=eNPBIeTITJM"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        frameborder="0">
+</iframe>
+
 <div class="glow"></div>
 
 <header>
@@ -585,6 +676,10 @@
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             YouTube
         </a>
+        <a href="https://youtu.be/eNPBIeTITJM?si=uloqBYGhcsOdrZNm" target="_blank" class="btn-social btn-deputat" id="btnDeputat">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Депутат
+        </a>
     </div>
 </section>
 
@@ -600,7 +695,7 @@
         <div class="info-card glass">
             <div class="info-label">Возраст</div>
             <div class="info-value">11 лет</div>
-     </div>
+        </div>
         <div class="info-card glass">
             <div class="info-label">Ник</div>
             <div class="info-value">Redtiger_top</div>
@@ -739,6 +834,8 @@
     const volumeSlider = document.getElementById('volumeSlider');
     const canvas = document.getElementById('visualizer');
     const ctx = canvas.getContext('2d');
+    const bgVideo = document.getElementById('bgVideo');
+    const btnDeputat = document.getElementById('btnDeputat');
 
     const playlist = [
         { src: 'music.m4a', title: 'Артур Додепович - Если Хочешь Депнуть', duration: 158 },
@@ -751,6 +848,7 @@
     ];
 
     let currentIndex = 0;
+    let bgVideoOn = false;
 
     let audioCtx, analyser, source;
     let dataArray;
@@ -831,6 +929,24 @@
         if (audio.paused) audio.play().then(updateUI).catch(() => {});
         else { audio.pause(); updateUI(); }
     }
+
+    function toggleDeputat(e) {
+        e.preventDefault();
+        bgVideoOn = !bgVideoOn;
+        if (bgVideoOn) {
+            bgVideo.src = 'https://www.youtube.com/embed/eNPBIeTITJM?autoplay=1&mute=1&controls=0&loop=1&playlist=eNPBIeTITJM';
+            bgVideo.style.display = 'block';
+            btnDeputat.classList.add('active');
+            audio.pause();
+            updateUI();
+        } else {
+            bgVideo.src = '';
+            bgVideo.style.display = 'none';
+            btnDeputat.classList.remove('active');
+        }
+    }
+
+    btnDeputat.addEventListener('click', toggleDeputat);
 
     volumeSlider.addEventListener('input', () => {
         audio.volume = parseFloat(volumeSlider.value);
