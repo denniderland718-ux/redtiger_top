@@ -416,68 +416,6 @@
         line-height: 1.6;
     }
 
-    .media-switch {
-        display: inline-flex;
-        background: rgba(14, 16, 40, 0.5);
-        border: 1px solid rgba(120, 110, 255, 0.28);
-        border-radius: 999px;
-        padding: 4px;
-        gap: 4px;
-        margin-top: 20px;
-    }
-    .media-switch button {
-        background: transparent;
-        border: none;
-        color: rgba(210, 210, 255, 0.65);
-        padding: 8px 18px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-    .media-switch button.active {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        color: #fff;
-        box-shadow: 0 6px 18px rgba(91, 75, 255, 0.4);
-    }
-
-    .video-wrap {
-        margin-top: 20px;
-        padding: 18px;
-    }
-    .video-frame {
-        width: 100%;
-        aspect-ratio: 16/9;
-        border: none;
-        border-radius: 14px;
-        display: block;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-    }
-
-    .video-controls {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 16px;
-        flex-wrap: wrap;
-    }
-    .video-controls button {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        border: none;
-        color: #fff;
-        padding: 8px 16px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .video-controls button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(91, 75, 255, 0.5);
-    }
-
     .music-bar {
         position: fixed;
         left: 50%;
@@ -640,21 +578,6 @@
     <p>Привет, я — Денис, мне 11 лет. Делаю бесплатные программы, скрипты и утилиты, а также помогаю людям с проверкой и оценкой.</p>
     <div class="hero-socials">
         <a href="https://t.me/dolbaebwwwq" target="_blank" class="btn-social btn-telegram">
-        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            YouTube
-        </a>
-    </div>
-</header>
-
-<section class="hero">
-    <div class="hero-badge">
-        <span class="dot"></span>
-        Redtiger_top online
-    </div>
-    <h1>Red<span>tiger_top</span></h1>
-    <p>Привет, я — Денис, мне 11 лет. Делаю бесплатные программы, скрипты и утилиты, а также помогаю людям с проверкой и оценкой.</p>
-    <div class="hero-socials">
-        <a href="https://t.me/dolbaebwwwq" target="_blank" class="btn-social btn-telegram">
             <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             Telegram
         </a>
@@ -662,31 +585,6 @@
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             YouTube
         </a>
-    </div>
-</section>
-
-<section class="section" id="media">
-    <div class="section-title">Музыка</div>
-    <h2>Что послушать.</h2>
-    <p>Переключай между своими треками и YouTube-подборкой.</p>
-
-    <div class="media-switch">
-        <button id="btnMusic" class="active" onclick="switchMedia('music')">Музыка</button>
-        <button id="btnYoutube" onclick="switchMedia('youtube')">YouTube</button>
-    </div>
-
-    <div class="video-wrap glass" id="youtubeBox" style="display:none;">
-        <iframe id="ytFrame" class="video-frame"
-                src=""
-                title="YouTube video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-        </iframe>
-        <div class="video-controls">
-            <button onclick="prevVideo()">⏮</button>
-            <button id="ytPlayPause" onclick="toggleVideo()">⏸</button>
-            <button onclick="nextVideo()">⏭</button>
-        </div>
     </div>
 </section>
 
@@ -702,7 +600,7 @@
         <div class="info-card glass">
             <div class="info-label">Возраст</div>
             <div class="info-value">11 лет</div>
-        </div>
+     </div>
         <div class="info-card glass">
             <div class="info-label">Ник</div>
             <div class="info-value">Redtiger_top</div>
@@ -852,15 +750,7 @@
         { src: 'music7.m4a', title: 'Лололошка - Новое Поколение', duration: 174 }
     ];
 
-    const videos = [
-        'eNPBIeTITJM',
-        'gInOau6EFdI',
-        'laV48pHAIRU'
-    ];
-
     let currentIndex = 0;
-    let currentVideo = 0;
-    let videoPlaying = false;
 
     let audioCtx, analyser, source;
     let dataArray;
@@ -946,82 +836,9 @@
         audio.volume = parseFloat(volumeSlider.value);
     });
 
-    function loadVideo(id, autoplay) {
-        const ytFrame = document.getElementById('ytFrame');
-        ytFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=' + (autoplay ? 1 : 0) + '&enablejsapi=1';
-        videoPlaying = !!autoplay;
-        updateVideoBtn();
-    }
-
-    function updateVideoBtn() {
-        const btn = document.getElementById('ytPlayPause');
-        if (btn) btn.textContent = videoPlaying ? '⏸' : '▶';
-    }
-
-    function switchMedia(mode) {
-        const ytBox = document.getElementById('youtubeBox');
-        const btnMusic = document.getElementById('btnMusic');
-        const btnYoutube = document.getElementById('btnYoutube');
-
-        if (mode === 'youtube') {
-            audio.pause();
-            updateUI();
-            ytBox.style.display = 'block';
-            btnMusic.classList.remove('active');
-            btnYoutube.classList.add('active');
-            loadVideo(videos[currentVideo], true);
-        } else {
-            document.getElementById('ytFrame').src = '';
-            ytBox.style.display = 'none';
-            videoPlaying = false;
-            updateVideoBtn();
-            btnMusic.classList.add('active');
-            btnYoutube.classList.remove('active');
-        }
-    }
-
-    function toggleVideo() {
-        const ytFrame = document.getElementById('ytFrame');
-        if (!ytFrame.src) return;
-        videoPlaying = !videoPlaying;
-        if (videoPlaying) {
-            audio.pause();
-            updateUI();
-            ytFrame.src = 'https://www.youtube.com/embed/' + videos[currentVideo] + '?autoplay=1&enablejsapi=1';
-        } else {
-            ytFrame.src = 'https://www.youtube.com/embed/' + videos[currentVideo] + '?autoplay=0&enablejsapi=1';
-        }
-        updateVideoBtn();
-    }
-
-    function nextVideo() {
-        currentVideo = (currentVideo + 1) % videos.length;
-        audio.pause();
-        updateUI();
-        loadVideo(videos[currentVideo], true);
-    }
-
-    function prevVideo() {
-        currentVideo = (currentVideo - 1 + videos.length) % videos.length;
-        audio.pause();
-        updateUI();
-        loadVideo(videos[currentVideo], true);
-    }
-
     audio.addEventListener('ended', () => nextTrack());
     audio.addEventListener('timeupdate', updateUI);
-    audio.addEventListener('play', () => {
-        updateUI();
-        const ytBox = document.getElementById('youtubeBox');
-        if (ytBox && ytBox.style.display !== 'none') {
-            document.getElementById('ytFrame').src = '';
-            videoPlaying = false;
-            updateVideoBtn();
-            ytBox.style.display = 'none';
-            document.getElementById('btnMusic').classList.add('active');
-            document.getElementById('btnYoutube').classList.remove('active');
-        }
-    });
+    audio.addEventListener('play', updateUI);
     audio.addEventListener('pause', updateUI);
 
     function startAudio() {
