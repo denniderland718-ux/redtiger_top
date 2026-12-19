@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redtiger_top — Bio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+body {
+    min-height: 100vh;
+    color: #fff;
+    background: #06070c;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 80px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    z-index: -2;
+    filter: saturate(1.2) contrast(1.15) hue-rotate(170deg);
+    animation: slowZoom 24s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(30,20,90,0.45), rgba(3,4,10,0.9));
+    z-index: 0;
+    pointer-events: none;
+}
+
+#bgVideo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    display: none;
+    pointer-events: none;
+    border: none;
+}
+
+body.video-bg::before {
+    display: none;
+}
+
+.glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #5b4bff;
+    filter: blur(160px);
+    opacity: 0.22;
+    z-index: -1;
+    border-radius: 50%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { opacity: 0.14; }
+    to { opacity: 0.28; }
+}
+
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    height: 56px;
+    margin: 12px auto 0;
+    padding: 0 24px;
+    max-width: 1040px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(14, 16, 40, 0.5);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(110, 100, 255, 0.28);
+    border-radius: 999px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #8be9ff, #5b4bff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(91, 75, 255, 0.55));
+    white-space: nowrap;
+}
+
+.socials { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+.btn-social {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
+    border: 1px solid rgba(255,255,255,0.15);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-social svg { width: 15px; height: 15px; fill: currentColor; }
+.btn-telegram { background: rgba(41, 161, 225, 0.85); }
+.btn-telegram:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(41, 161, 225, 0.55); }
+.btn-youtube { background: rgba(120, 70, 220, 0.85); }
+.btn-youtube:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(120, 70, 220, 0.55); }
+
+.hero {
+    padding: 130px 48px 70px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(91, 75, 255, 0.14);
+    border: 1px solid rgba(110, 100, 255, 0.45);
+    color: #a5a0ff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 26px;
+    backdrop-filter: blur(12px);
+}
+
+.hero-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; box-shadow: 0 0 10px #22c55e;
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -3.5px;
+    line-height: 1.05;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 45%, #8b5cf6 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 30px rgba(91, 75, 255, 0.4));
+}
+
+.hero h1 span {
+    background: linear-gradient(135deg, #38bdf8, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: 0 auto 36px;
+    color: rgba(230, 230, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.hero-socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.hero-socials .btn-social { padding: 12px 24px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.btn-deputat {
+    background: linear-gradient(135deg, #ff4b4b, #b91c1c);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn-deputat:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 75, 75, 0.55);
+}
+
+.btn-deputat.active {
+    box-shadow: 0 0 20px rgba(255, 75, 75, 0.7);
+    outline: 2px solid #fff;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(120, 110, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    border-radius: 20px;
+}
+
+.section {
+    max-width: 1040px;
+    margin: 0 auto 70px;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #a5a0ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section h2 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+}
+
+.section > p {
+    color: rgba(230, 230, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 720px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.info-card {
+    padding: 24px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 100, 255, 0.6);
+    box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+}
+
+.info-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #a5a0ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.info-value { font-size: 18px; font-weight: 700; color: #fff; }
+
+.friends-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.friend-card {
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.friend-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 100, 255, 0.6);
+    box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+}
+
+.friend-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(91, 75, 255, 0.4);
+    overflow: hidden;
+}
+
+.friend-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.friend-name { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.friend-desc { font-size: 13px; color: rgba(210, 210, 255, 0.65); }
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.game-card {
+    padding: 26px;
+    transition: transform 0.25s, border-color 0.25s;
+    text-align: center;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 100, 255, 0.6);
+    box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+}
+
+.game-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 22px rgba(91, 75, 255, 0.4);
+}
+
+.game-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.game-name { font-size: 17px; font-weight: 800; color: #fff; }
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.project-card {
+    padding: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: transform 0.25s, border-color 0.25s;
+    flex-wrap: wrap;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 100, 255, 0.6);
+    box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.project-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    box-shadow: 0 0 18px rgba(91, 75, 255, 0.4);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.project-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.project-desc { font-size: 13px; color: rgba(210, 210, 255, 0.65); }
+.project-pass { font-size: 13px; color: rgba(210, 210, 255, 0.75); margin-top: 6px; }
+
+.project-pass span {
+    display: inline-block;
+    background: rgba(91, 75, 255, 0.25);
+    border: 1px solid rgba(120, 110, 255, 0.5);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    color: #fff;
+    user-select: all;
+}
+
+.project-btn {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(91, 75, 255, 0.55);
+}
+
+.fact-box {
+    margin-top: 30px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.fact-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(91, 75, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a5a0ff;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.fact-text {
+    font-size: 15px;
+    color: rgba(230, 230, 255, 0.85);
+    line-height: 1.6;
+}
+
+.music-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(16, 18, 45, 0.8);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(120, 110, 255, 0.38);
+    border-radius: 999px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    max-width: calc(100% - 20px);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.track { font-size: 11px; font-weight: 700; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.time { font-size: 10px; font-weight: 600; color: #a5a0ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.music-bar button {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+}
+
+.music-bar button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(91, 75, 255, 0.6);
+}
+
+.music-bar button.nav-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(120,110,255,0.35);
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+}
+
+.music-bar button.nav-btn:hover {
+    background: rgba(91,75,255,0.25);
+}
+
+#visualizer {
+    width: 56px;
+    height: 18px;
+    display: block;
+}
+
+.volume-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.volume-box span {
+    font-size: 11px;
+    color: #a5a0ff;
+}
+
+.volume-box input[type="range"] {
+    -webkit-appearance: none;
+    width: 55px;
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    outline: none;
+}
+
+.volume-box input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(91,75,255,0.6);
+}
+
+.volume-box input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    border-top: 1px solid rgba(120, 110, 255, 0.22);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: rgba(10, 12, 30, 0.5);
+    backdrop-filter: blur(16px);
+    position: relative;
+    z-index: 1;
+}
+
+.footer-logo {
+    font-size: 17px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #8be9ff, #5b4bff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-links { display: flex; gap: 26px; }
+.footer-links a { color: rgba(210,210,255,0.65); text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.copyright { color: rgba(180,180,230,0.35); font-size: 12px; }
+
+@media (max-width: 900px) {
+    header { height: 52px; padding: 0 16px; max-width: calc(100% - 24px); }
+    .hero { padding: 80px 20px 50px; }
+    .hero h1 { font-size: 46px; letter-spacing: -2px; }
+    .section { padding: 0 20px; }
+    .info-grid, .friends-grid, .games-grid, .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 28px 20px; }
+    .music-bar { bottom: 10px; padding: 6px 10px; gap: 6px; }
+    .track { max-width: 100px; font-size: 10px; }
+    #visualizer { width: 40px; height: 14px; }
+    .volume-box input[type="range"] { width: 40px; }
+}
+</style>
+</head>
+<body>
+
+<iframe id="bgVideo"
+        src=""
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+        frameborder="0">
+</iframe>
+
+<div class="glow"></div>
+
+<header>
+    <div class="logo">Redtiger_top</div>
+    <div class="socials">
+        <a href="https://t.me/dolbaebwwwq" target="_blank" rel="noopener noreferrer" class="btn-social btn-telegram">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Telegram
+        </a>
+        <a href="https://youtube.com/@guard-astro?si=GFywpcx0J31lBkg9" target="_blank" rel="noopener noreferrer" class="btn-social btn-youtube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-badge">
+        <span class="dot"></span>
+        Redtiger_top online
+    </div>
+    <h1>Red<span>tiger_top</span></h1>
+    <p>Привет, я — Денис, мне 11 лет. Делаю бесплатные программы, скрипты и утилиты, а также помогаю людям с проверкой и оценкой.</p>
+    <div class="hero-socials">
+        <a href="https://t.me/dolbaebwwwq" target="_blank" rel="noopener noreferrer" class="btn-social btn-telegram">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Telegram
+        </a>
+        <a href="https://youtube.com/@guard-astro?si=GFywpcx0J31lBkg9" target="_blank" rel="noopener noreferrer" class="btn-social btn-youtube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93 0 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+        </a>
+        <button type="button" class="btn-social btn-deputat" id="btnDeputat">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Депутат
+        </button>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-title">Кто я</div>
+    <h2>Обо мне.</h2>
+    <p>Меня зовут Денис, мне 11 лет. Я разработчик и участник разных сквадов ратеров. Здесь собрана информация обо мне, моих проектах и том, чем я занимаюсь.</p>
+    <div class="info-grid">
+        <div class="info-card glass"><div class="info-label">Имя</div><div class="info-value">Денис</div></div>
+        <div class="info-card glass"><div class="info-label">Возраст</div><div class="info-value">11 лет</div></div>
+        <div class="info-card glass"><div class="info-label">Ник</div><div class="info-value">Redtiger_top</div></div>
+        <div class="info-card glass"><div class="info-label">Роль</div><div class="info-value">Developer / Rater</div></div>
+    </div>
+    <div class="fact-box glass">
+        <div class="fact-icon">🎨</div>
+        <div class="fact-text">Я плохо рисую.</div>
+    </div>
+</section>
+
+<section class="section" id="friends">
+    <div class="section-title">Друзья</div>
+    <h2>Лучшие друзья.</h2>
+    <p>Ребята, с которыми я общаюсь и работаю.</p>
+    <div class="friends-grid">
+        <div class="friend-card glass"><div class="friend-avatar"><img src="/1.jpg" alt="Паника"></div><div><div class="friend-name">Паника</div><div class="friend-desc">skww1</div></div></div>
+        <div class="friend-card glass"><div class="friend-avatar"><img src="/2.jpg" alt="Av1st [AMCoder]"></div><div><div class="friend-name">Av1st [AMCoder]</div><div class="friend-desc">ibacotko228</div></div></div>
+        <div class="friend-card glass"><div class="friend-avatar"><img src="/3.jpg" alt="Mops"></div><div><div class="friend-name">Mops</div><div class="friend-desc">levikminecraft_20493</div></div></div>
+        <div class="friend-card glass"><div class="friend-avatar"><img src="/4.jpg" alt="unknownsinister"></div><div><div class="friend-name">unknownsinister</div><div class="friend-desc">unknownsinister</div></div></div>
+    </div>
+</section>
+
+<section class="section" id="games">
+    <div class="section-title">Игры</div>
+    <h2>Любимые игры.</h2>
+    <p>Во что я играю чаще всего.</p>
+    <div class="games-grid">
+        <div class="game-card glass"><div class="game-icon"><img src="/gmod.jpg" alt="Garry's Mod"></div><div class="game-name">Garry's Mod</div></div>
+        <div class="game-card glass"><div class="game-icon"><img src="/minecraft.jpg" alt="Minecraft"></div><div class="game-name">Minecraft</div></div>
+        <div class="game-card glass"><div class="game-icon"><img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/3241660/header.jpg" alt="R.E.P.O."></div><div class="game-name">R.E.P.O.</div></div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="section-title">Проекты</div>
+    <h2>Мои проекты.</h2>
+    <p>То, что я сделал сам.</p>
+    <div class="projects-grid">
+        <div class="project-card glass">
+            <div class="project-info">
+                <div class="project-icon"><img src="/pack.jpg" alt="Pack_redtigertop"></div>
+                <div>
+                    <div class="project-name">Pack_redtigertop</div>
+                    <div class="project-desc">Мой сборник скриптов и модулей.</div>
+                    <div class="project-pass">Пароль: <span>1</span></div>
+                </div>
+            </div>
+            <a href="https://drive.google.com/file/d/1LlQQxRe-gWouO1Uyw1M2wNXp3LMdkDUa/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="project-btn">Скачать</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo">Redtiger_top</div>
+    <div class="footer-links">
+        <a href="#about">Обо мне</a>
+        <a href="https://t.me/dolbaebwwwq" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://youtube.com/@guard-astro?si=GFywpcx0J31lBkg9" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+    <div class="copyright">© 2026 Redtiger_top. All rights reserved.</div>
+</footer>
+
+<div class="music-bar">
+    <button class="nav-btn" onclick="prevTrack()">⏮</button>
+    <canvas id="visualizer" width="56" height="18"></canvas>
+    <div class="track" id="trackName">Артур Додепович - Если Хочешь Депнуть</div>
+    <div class="time" id="trackTime">0:00 / 2:38</div>
+    <button id="musicToggle" onclick="toggleMusic()">▶</button>
+    <button class="nav-btn" onclick="nextTrack()">⏭</button>
+    <div class="volume-box">
+        <span>🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+    </div>
+</div>
+
+<audio id="bgAudio" src="music.m4a" preload="auto"></audio>
+
+<script>
+const audio = document.getElementById('bgAudio');
+const toggleBtn = document.getElementById('musicToggle');
+const timeEl = document.getElementById('trackTime');
+const trackEl = document.getElementById('trackName');
+const volumeSlider = document.getElementById('volumeSlider');
+const canvas = document.getElementById('visualizer');
+const ctx = canvas.getContext('2d');
+const bgVideo = document.getElementById('bgVideo');
+const btnDeputat = document.getElementById('btnDeputat');
+
+const playlist = [
+    { src: 'music.m4a', title: 'Артур Додепович - Если Хочешь Депнуть', duration: 158 },
+    { src: 'music2.m4a', title: 'Luo Lei - Douyin Remix Sped Up', duration: 105 },
+    { src: 'music3.m4a', title: 'Ярче Солнца - Пообещай Sped Up', duration: 159 },
+    { src: 'music4.m4a', title: 'Ча Ща - Михаил Литвин, The Limba', duration: 103 },
+    { src: 'music5.m4a', title: 'Milky - Just The Way You Are', duration: 210 },
+    { src: 'music6.m4a', title: 'ДИНАСТИЯ - VILLIAN, madk1d', duration: 150 },
+    { src: 'music7.m4a', title: 'Лололошка - Новое Поколение', duration: 174 }
+];
+
+let currentIndex = 0;
+let bgVideoOn = false;
+
+let audioCtx, analyser, source;
+let dataArray;
+
+function initAudioAnalyzer() {
+    if (audioCtx || !window.AudioContext && !window.webkitAudioContext) return;
+
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+
+        source = audioCtx.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+        drawVisualizer();
+    } catch (error) {
+        console.warn('Визуализатор недоступен, но музыка продолжит работать:', error);
+        analyser = null;
+        dataArray = null;
+    }
+}
+function drawVisualizer() {
+    requestAnimationFrame(drawVisualizer);
+    if (!analyser) return;
+
+    analyser.getByteFrequencyData(dataArray);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const barWidth = 2;
+    const gap = 1;
+    const bars = Math.floor(canvas.width / (barWidth + gap));
+    const step = Math.floor(dataArray.length / bars);
+
+    for (let i = 0; i < bars; i++) {
+        let sum = 0;
+        for (let j = 0; j < step; j++) {
+            sum += dataArray[i * step + j];
+        }
+        const avg = sum / step;
+        const barHeight = (avg / 255) * canvas.height;
+        const x = i * (barWidth + gap);
+        const y = canvas.height - barHeight;
+
+        const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+        grad.addColorStop(0, '#7dd3fc');
+        grad.addColorStop(1, '#8b5cf6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, barWidth, barHeight);
+    }
+}
+
+function formatTime(s) {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+function updateUI() {
+    toggleBtn.textContent = audio.paused ? '▶' : '⏸';
+    const cur = formatTime(audio.currentTime);
+    const total = playlist[currentIndex].duration
+        ? formatTime(playlist[currentIndex].duration)
+        : formatTime(audio.duration);
+    timeEl.textContent = cur + ' / ' + total;
+}
+
+async function playIndex(idx) {
+    currentIndex = (idx + playlist.length) % playlist.length;
+    const item = playlist[currentIndex];
+
+    trackEl.textContent = item.title;
+    audio.src = item.src;
+    audio.load();
+
+    try {
+        initAudioAnalyzer();
+        if (audioCtx && audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+        }
+        await audio.play();
+    } catch (error) {
+        console.error('Не удалось воспроизвести трек:', item.src, error);
+    }
+
+    updateUI();
+}
+function nextTrack() { playIndex(currentIndex + 1); }
+function prevTrack() { playIndex(currentIndex - 1); }
+
+async function toggleMusic() {
+    if (audio.paused) {
+        try {
+            initAudioAnalyzer();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+            await audio.play();
+        } catch (error) {
+            console.error('Ошибка воспроизведения музыки:', error);
+        }
+    } else {
+        audio.pause();
+    }
+
+    updateUI();
+}
+/* Переключение фоновой картинки и видео */
+function toggleDeputat() {
+    bgVideoOn = !bgVideoOn;
+
+    if (bgVideoOn) {
+        bgVideo.src =
+            'https://www.youtube-nocookie.com/embed/eNPBIeTITJM?autoplay=1&mute=1&controls=0&loop=1&playlist=eNPBIeTITJM&playsinline=1&rel=0';
+
+        bgVideo.style.display = 'block';
+        btnDeputat.classList.add('active');
+        document.body.classList.add('video-bg');
+    } else {
+        bgVideo.src = '';
+        bgVideo.style.display = 'none';
+        btnDeputat.classList.remove('active');
+        document.body.classList.remove('video-bg');
+    }
+}
+
+btnDeputat.addEventListener('click', toggleDeputat);
+
+volumeSlider.addEventListener('input', () => {
+    audio.volume = parseFloat(volumeSlider.value);
+});
+
+audio.addEventListener('ended', () => nextTrack());
+audio.addEventListener('timeupdate', updateUI);
+
+audio.addEventListener('play', updateUI);
+
+audio.addEventListener('pause', updateUI);
+
+audio.volume = parseFloat(volumeSlider.value);
+
+updateUI();
+</script>
+
+</body>
+</html>
