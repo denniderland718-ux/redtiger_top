@@ -44,11 +44,20 @@
 
     #bgVideo {
         position: fixed;
-        inset: 0;
+        top: 50%;
+        left: 50%;
         width: 100vw;
-        height: 100vh;
-        object-fit: cover;
+        height: 56.25vw;
+        min-height: 100vh;
+        min-width: 177.77vh;
+        transform: translate(-50%, -50%);
         z-index: -3;
+        display: none;
+        pointer-events: none;
+        border: none;
+    }
+
+    body.video-bg::before {
         display: none;
     }
 
@@ -117,6 +126,7 @@
         transition: 0.2s;
         border: 1px solid rgba(255,255,255,0.15);
         white-space: nowrap;
+        cursor: pointer;
     }
     .btn-social svg { width: 15px; height: 15px; fill: currentColor; }
     .btn-telegram { background: rgba(41, 161, 225, 0.85); }
@@ -438,68 +448,6 @@
         line-height: 1.6;
     }
 
-    .media-switch {
-        display: inline-flex;
-        background: rgba(14, 16, 40, 0.5);
-        border: 1px solid rgba(120, 110, 255, 0.28);
-        border-radius: 999px;
-        padding: 4px;
-        gap: 4px;
-        margin-top: 20px;
-    }
-    .media-switch button {
-        background: transparent;
-        border: none;
-        color: rgba(210, 210, 255, 0.65);
-        padding: 8px 18px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-    .media-switch button.active {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        color: #fff;
-        box-shadow: 0 6px 18px rgba(91, 75, 255, 0.4);
-    }
-
-    .video-wrap {
-        margin-top: 20px;
-        padding: 18px;
-    }
-    .video-frame {
-        width: 100%;
-        aspect-ratio: 16/9;
-        border: none;
-        border-radius: 14px;
-        display: block;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-    }
-
-    .video-controls {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 16px;
-        flex-wrap: wrap;
-    }
-    .video-controls button {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        border: none;
-        color: #fff;
-        padding: 8px 16px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .video-controls button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(91, 75, 255, 0.5);
-    }
-
     .music-bar {
         position: fixed;
         left: 50%;
@@ -638,7 +586,7 @@
 <body>
 
 <iframe id="bgVideo"
-        src="https://www.youtube.com/embed/eNPBIeTITJM?autoplay=0&mute=1&controls=0&loop=1&playlist=eNPBIeTITJM"
+        src=""
         allow="autoplay; encrypted-media"
         allowfullscreen
         frameborder="0">
@@ -676,10 +624,10 @@
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             YouTube
         </a>
-        <a href="https://youtu.be/eNPBIeTITJM?si=uloqBYGhcsOdrZNm" target="_blank" class="btn-social btn-deputat" id="btnDeputat">
+        <button type="button" class="btn-social btn-deputat" id="btnDeputat">
             <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             Депутат
-        </a>
+        </button>
     </div>
 </section>
 
@@ -930,19 +878,18 @@
         else { audio.pause(); updateUI(); }
     }
 
-    function toggleDeputat(e) {
-        e.preventDefault();
+    function toggleDeputat() {
         bgVideoOn = !bgVideoOn;
         if (bgVideoOn) {
             bgVideo.src = 'https://www.youtube.com/embed/eNPBIeTITJM?autoplay=1&mute=1&controls=0&loop=1&playlist=eNPBIeTITJM';
             bgVideo.style.display = 'block';
             btnDeputat.classList.add('active');
-            audio.pause();
-            updateUI();
+            document.body.classList.add('video-bg');
         } else {
             bgVideo.src = '';
             bgVideo.style.display = 'none';
             btnDeputat.classList.remove('active');
+            document.body.classList.remove('video-bg');
         }
     }
 
