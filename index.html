@@ -273,6 +273,171 @@
     .friend-name { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .friend-desc { font-size: 13px; color: rgba(210, 210, 255, 0.65); }
 
+    .games-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 30px;
+    }
+    .game-card {
+        padding: 26px;
+        transition: transform 0.25s, border-color 0.25s;
+        text-align: center;
+    }
+    .game-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(110, 100, 255, 0.6);
+        box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+    }
+    .game-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 24px;
+        box-shadow: 0 0 22px rgba(91, 75, 255, 0.4);
+    }
+    .game-name { font-size: 17px; font-weight: 800; color: #fff; }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+    .project-card {
+        padding: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        transition: transform 0.25s, border-color 0.25s;
+        flex-wrap: wrap;
+    }
+    .project-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(110, 100, 255, 0.6);
+        box-shadow: 0 12px 36px rgba(91, 75, 255, 0.2);
+    }
+    .project-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .project-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 20px;
+        box-shadow: 0 0 18px rgba(91, 75, 255, 0.4);
+        flex-shrink: 0;
+    }
+    .project-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .project-desc { font-size: 13px; color: rgba(210, 210, 255, 0.65); }
+
+    .project-btn {
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        white-space: nowrap;
+    }
+    .project-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(91, 75, 255, 0.55);
+    }
+
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+        background: rgba(16, 18, 45, 0.95);
+        border: 1px solid rgba(120, 110, 255, 0.4);
+        border-radius: 20px;
+        padding: 30px;
+        width: 360px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .modal h3 {
+        font-size: 20px;
+        font-weight: 900;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+    .modal p {
+        font-size: 14px;
+        color: rgba(230,230,255,0.75);
+        margin-bottom: 20px;
+    }
+    .modal-input {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(120, 110, 255, 0.35);
+        background: rgba(255,255,255,0.06);
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .modal-input:focus { border-color: #6366f1; }
+    .modal-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+    .modal-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(120,110,255,0.35);
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .modal-btn:hover { background: rgba(91,75,255,0.25); }
+    .modal-btn.primary {
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        border-color: transparent;
+    }
+    .modal-btn.primary:hover {
+        box-shadow: 0 8px 20px rgba(91, 75, 255, 0.5);
+    }
+
     .music-bar {
         position: fixed;
         left: 50%;
@@ -377,7 +542,7 @@
         .hero { padding: 80px 20px 50px; }
         .hero h1 { font-size: 46px; letter-spacing: -2px; }
         .section { padding: 0 20px; }
-        .info-grid, .friends-grid { grid-template-columns: 1fr; }
+        .info-grid, .friends-grid, .games-grid, .projects-grid { grid-template-columns: 1fr; }
         footer { padding: 28px 20px; }
         .music-bar { bottom: 12px; padding: 10px 14px; gap: 10px; }
         .track { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
@@ -425,8 +590,7 @@
     <div class="section-title">Кто я</div>
     <h2>Обо мне.</h2>
     <p>Меня зовут Денис, мне 11 лет. Я разработчик и участник разных сквадов ратеров. Здесь собрана информация обо мне, моих проектах и том, чем я занимаюсь.</p>
-    <div class="info-grid">
-        <div class="info-card glass">
+    <div class="info-card glass">
             <div class="info-label">Имя</div>
             <div class="info-value">Денис</div>
         </div>
@@ -489,6 +653,44 @@
     </div>
 </section>
 
+<section class="section" id="games">
+    <div class="section-title">Игры</div>
+    <h2>Любимые игры.</h2>
+    <p>Во что я играю чаще всего.</p>
+    <div class="games-grid">
+        <div class="game-card glass">
+            <div class="game-icon">G</div>
+            <div class="game-name">Garry's Mod</div>
+        </div>
+        <div class="game-card glass">
+            <div class="game-icon">M</div>
+            <div class="game-name">Minecraft</div>
+        </div>
+        <div class="game-card glass">
+            <div class="game-icon">R</div>
+            <div class="game-name">R.E.P.O.</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="section-title">Проекты</div>
+    <h2>Мои проекты.</h2>
+    <p>То, что я сделал сам.</p>
+    <div class="projects-grid">
+        <div class="project-card glass">
+            <div class="project-info">
+                <div class="project-icon">P</div>
+                <div>
+                    <div class="project-name">Pack_redtigertop</div>
+                    <div class="project-desc">Мой сборник скриптов и модулей.</div>
+                </div>
+            </div>
+            <button class="project-btn" onclick="openModal()">Скачать</button>
+        </div>
+    </div>
+</section>
+
 <footer>
     <div class="footer-logo">Redtiger_top</div>
     <div class="footer-links">
@@ -508,6 +710,18 @@
     <div class="time" id="trackTime">0:00 / 2:38</div>
     <button id="musicToggle" onclick="toggleMusic()">⏸</button>
     <button class="nav-btn" onclick="nextTrack()">⏭</button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h3>Pack_redtigertop</h3>
+        <p>Введите пароль для скачивания</p>
+        <input class="modal-input" id="modalInput" placeholder="Пароль" autocomplete="off">
+        <div class="modal-actions">
+            <button class="modal-btn" onclick="closeModal()">Отмена</button>
+            <button class="modal-btn primary" onclick="checkPassword()">Перейти</button>
+        </div>
+    </div>
 </div>
 
 <audio id="bgAudio" src="music.m4a" autoplay></audio>
@@ -558,6 +772,30 @@
         if (audio.paused) audio.play().then(updateUI).catch(() => {});
         else { audio.pause(); updateUI(); }
     }
+
+    function openModal() {
+        document.getElementById('modalOverlay').classList.add('active');
+        document.getElementById('modalInput').value = '';
+        setTimeout(() => document.getElementById('modalInput').focus(), 100);
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function checkPassword() {
+        const val = document.getElementById('modalInput').value.trim();
+        if (val === '1') {
+            window.open('https://drive.google.com/file/d/1LlQQxRe-gWouO1Uyw1M2wNXp3LMdkDUa/view?usp=drive_link', '_blank');
+            closeModal();
+        } else {
+            alert('Неверный пароль');
+        }
+    }
+
+    document.getElementById('modalInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPassword();
+    });
 
     audio.addEventListener('ended', () => nextTrack());
     audio.addEventListener('timeupdate', updateUI);
