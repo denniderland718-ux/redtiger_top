@@ -885,6 +885,8 @@
             bgVideo.style.display = 'block';
             btnDeputat.classList.add('active');
             document.body.classList.add('video-bg');
+            audio.pause();
+            updateUI();
         } else {
             bgVideo.src = '';
             bgVideo.style.display = 'none';
@@ -901,7 +903,16 @@
 
     audio.addEventListener('ended', () => nextTrack());
     audio.addEventListener('timeupdate', updateUI);
-    audio.addEventListener('play', updateUI);
+    audio.addEventListener('play', () => {
+        updateUI();
+        if (bgVideoOn) {
+            bgVideo.src = '';
+            bgVideo.style.display = 'none';
+            bgVideoOn = false;
+            btnDeputat.classList.remove('active');
+            document.body.classList.remove('video-bg');
+        }
+    });
     audio.addEventListener('pause', updateUI);
 
     function startAudio() {
