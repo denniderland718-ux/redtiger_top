@@ -344,6 +344,21 @@
     }
     .project-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .project-desc { font-size: 13px; color: rgba(210, 210, 255, 0.65); }
+    .project-pass {
+        font-size: 13px;
+        color: rgba(210, 210, 255, 0.75);
+        margin-top: 6px;
+    }
+    .project-pass span {
+        display: inline-block;
+        background: rgba(91, 75, 255, 0.25);
+        border: 1px solid rgba(120, 110, 255, 0.5);
+        padding: 2px 10px;
+        border-radius: 8px;
+        font-weight: 800;
+        color: #fff;
+        user-select: all;
+    }
 
     .project-btn {
         background: linear-gradient(135deg, #38bdf8, #6366f1);
@@ -358,84 +373,14 @@
         cursor: pointer;
         transition: transform 0.2s, box-shadow 0.2s;
         white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
     .project-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 24px rgba(91, 75, 255, 0.55);
-    }
-
-    .modal-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.75);
-        backdrop-filter: blur(6px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-    }
-    .modal-overlay.active { display: flex; }
-    .modal {
-        background: rgba(16, 18, 45, 0.95);
-        border: 1px solid rgba(120, 110, 255, 0.4);
-        border-radius: 20px;
-        padding: 30px;
-        width: 360px;
-        text-align: center;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-        animation: modalIn 0.2s ease;
-    }
-    @keyframes modalIn {
-        from { transform: scale(0.9); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-    }
-    .modal h3 {
-        font-size: 20px;
-        font-weight: 900;
-        margin-bottom: 10px;
-        color: #fff;
-    }
-    .modal p {
-        font-size: 14px;
-        color: rgba(230,230,255,0.75);
-        margin-bottom: 20px;
-    }
-    .modal-input {
-        width: 100%;
-        padding: 12px 16px;
-        border-radius: 12px;
-        border: 1px solid rgba(120, 110, 255, 0.35);
-        background: rgba(255,255,255,0.06);
-        color: #fff;
-        font-size: 14px;
-        outline: none;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    .modal-input:focus { border-color: #6366f1; }
-    .modal-actions {
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-    }
-    .modal-btn {
-        padding: 10px 20px;
-        border-radius: 999px;
-        border: 1px solid rgba(120,110,255,0.35);
-        background: rgba(255,255,255,0.08);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-    .modal-btn:hover { background: rgba(91,75,255,0.25); }
-    .modal-btn.primary {
-        background: linear-gradient(135deg, #38bdf8, #6366f1);
-        border-color: transparent;
-    }
-    .modal-btn.primary:hover {
-        box-shadow: 0 8px 20px rgba(91, 75, 255, 0.5);
     }
 
     .music-bar {
@@ -590,7 +535,8 @@
     <div class="section-title">Кто я</div>
     <h2>Обо мне.</h2>
     <p>Меня зовут Денис, мне 11 лет. Я разработчик и участник разных сквадов ратеров. Здесь собрана информация обо мне, моих проектах и том, чем я занимаюсь.</p>
-    <div class="info-card glass">
+    <div class="info-grid">
+        <div class="info-card glass">
             <div class="info-label">Имя</div>
             <div class="info-value">Денис</div>
         </div>
@@ -684,9 +630,10 @@
                 <div>
                     <div class="project-name">Pack_redtigertop</div>
                     <div class="project-desc">Мой сборник скриптов и модулей.</div>
+                    <div class="project-pass">Пароль: <span>1</span></div>
                 </div>
             </div>
-            <button class="project-btn" onclick="openModal()">Скачать</button>
+            <a href="https://drive.google.com/file/d/1LlQQxRe-gWouO1Uyw1M2wNXp3LMdkDUa/view?usp=drive_link" target="_blank" class="project-btn">Скачать</a>
         </div>
     </div>
 </section>
@@ -710,18 +657,6 @@
     <div class="time" id="trackTime">0:00 / 2:38</div>
     <button id="musicToggle" onclick="toggleMusic()">⏸</button>
     <button class="nav-btn" onclick="nextTrack()">⏭</button>
-</div>
-
-<div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-        <h3>Pack_redtigertop</h3>
-        <p>Введите пароль для скачивания</p>
-        <input class="modal-input" id="modalInput" placeholder="Пароль" autocomplete="off">
-        <div class="modal-actions">
-            <button class="modal-btn" onclick="closeModal()">Отмена</button>
-            <button class="modal-btn primary" onclick="checkPassword()">Перейти</button>
-        </div>
-    </div>
 </div>
 
 <audio id="bgAudio" src="music.m4a" autoplay></audio>
@@ -772,30 +707,6 @@
         if (audio.paused) audio.play().then(updateUI).catch(() => {});
         else { audio.pause(); updateUI(); }
     }
-
-    function openModal() {
-        document.getElementById('modalOverlay').classList.add('active');
-        document.getElementById('modalInput').value = '';
-        setTimeout(() => document.getElementById('modalInput').focus(), 100);
-    }
-
-    function closeModal() {
-        document.getElementById('modalOverlay').classList.remove('active');
-    }
-
-    function checkPassword() {
-        const val = document.getElementById('modalInput').value.trim();
-        if (val === '1') {
-            window.open('https://drive.google.com/file/d/1LlQQxRe-gWouO1Uyw1M2wNXp3LMdkDUa/view?usp=drive_link', '_blank');
-            closeModal();
-        } else {
-            alert('Неверный пароль');
-        }
-    }
-
-    document.getElementById('modalInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') checkPassword();
-    });
 
     audio.addEventListener('ended', () => nextTrack());
     audio.addEventListener('timeupdate', updateUI);
