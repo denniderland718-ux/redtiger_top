@@ -15,7 +15,7 @@
         background: #06070c;
         overflow-x: hidden;
         position: relative;
-        padding-bottom: 100px;
+        padding-bottom: 80px;
     }
 
     body::before {
@@ -416,16 +416,55 @@
         line-height: 1.6;
     }
 
+    .media-switch {
+        display: inline-flex;
+        background: rgba(14, 16, 40, 0.5);
+        border: 1px solid rgba(120, 110, 255, 0.28);
+        border-radius: 999px;
+        padding: 4px;
+        gap: 4px;
+        margin-top: 20px;
+    }
+    .media-switch button {
+        background: transparent;
+        border: none;
+        color: rgba(210, 210, 255, 0.65);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .media-switch button.active {
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(91, 75, 255, 0.4);
+    }
+
+    .video-wrap {
+        margin-top: 20px;
+        padding: 18px;
+    }
+    .video-frame {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: none;
+        border-radius: 14px;
+        display: block;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+
     .music-bar {
         position: fixed;
         left: 50%;
-        bottom: 18px;
+        bottom: 14px;
         transform: translateX(-50%);
         z-index: 200;
         display: flex;
         align-items: center;
-        gap: 14px;
-        padding: 12px 20px;
+        gap: 8px;
+        padding: 8px 12px;
         background: rgba(16, 18, 45, 0.8);
         backdrop-filter: blur(18px) saturate(160%);
         -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -433,46 +472,27 @@
         border-radius: 999px;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
         color: #fff;
+        max-width: calc(100% - 20px);
+        flex-wrap: wrap;
+        justify-content: center;
     }
-    .wave {
-        display: flex;
-        align-items: flex-end;
-        gap: 3px;
-        height: 18px;
-    }
-    .wave i {
-        display: block;
-        width: 3px;
-        background: linear-gradient(180deg, #7dd3fc, #8b5cf6);
-        border-radius: 2px;
-        animation: wave 1s ease-in-out infinite alternate;
-    }
-    .wave i:nth-child(1) { height: 8px; animation-delay: 0s; }
-    .wave i:nth-child(2) { height: 14px; animation-delay: .15s; }
-    .wave i:nth-child(3) { height: 18px; animation-delay: .3s; }
-    .wave i:nth-child(4) { height: 11px; animation-delay: .45s; }
-    .wave i:nth-child(5) { height: 16px; animation-delay: .6s; }
-    @keyframes wave {
-        from { transform: scaleY(0.4); }
-        to { transform: scaleY(1); }
-    }
-
-    .track { font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .time { font-size: 12px; font-weight: 600; color: #a5a0ff; font-variant-numeric: tabular-nums; }
+    .track { font-size: 11px; font-weight: 700; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+    .time { font-size: 10px; font-weight: 600; color: #a5a0ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     .music-bar button {
         background: linear-gradient(135deg, #38bdf8, #6366f1);
         border: none;
         color: white;
-        width: 34px;
-        height: 34px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         cursor: pointer;
-        font-size: 14px;
+        font-size: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
         transition: transform 0.2s, box-shadow 0.2s;
+        flex-shrink: 0;
     }
     .music-bar button:hover {
         transform: scale(1.08);
@@ -482,12 +502,53 @@
     .music-bar button.nav-btn {
         background: rgba(255,255,255,0.08);
         border: 1px solid rgba(120,110,255,0.35);
-        width: 30px;
-        height: 30px;
-        font-size: 13px;
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
     }
     .music-bar button.nav-btn:hover {
         background: rgba(91,75,255,0.25);
+    }
+
+    #visualizer {
+        width: 56px;
+        height: 18px;
+        display: block;
+    }
+
+    .volume-box {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .volume-box span {
+        font-size: 11px;
+        color: #a5a0ff;
+    }
+    .volume-box input[type="range"] {
+        -webkit-appearance: none;
+        width: 55px;
+        height: 3px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 2px;
+        outline: none;
+    }
+    .volume-box input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        cursor: pointer;
+        box-shadow: 0 0 8px rgba(91,75,255,0.6);
+    }
+    .volume-box input[type="range"]::-moz-range-thumb {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #38bdf8, #6366f1);
+        border: none;
+        cursor: pointer;
     }
 
     footer {
@@ -522,8 +583,10 @@
         .section { padding: 0 20px; }
         .info-grid, .friends-grid, .games-grid, .projects-grid { grid-template-columns: 1fr; }
         footer { padding: 28px 20px; }
-        .music-bar { bottom: 12px; padding: 10px 14px; gap: 10px; }
-        .track { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+        .music-bar { bottom: 10px; padding: 6px 10px; gap: 6px; }
+        .track { max-width: 100px; font-size: 10px; }
+        #visualizer { width: 40px; height: 14px; }
+        .volume-box input[type="range"] { width: 40px; }
     }
 </style>
 </head>
@@ -643,13 +706,13 @@
     <div class="games-grid">
         <div class="game-card glass">
             <div class="game-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Garry%27s_Mod_logo.svg" alt="Garry's Mod" style="background:#1b1b1b; padding:10px;">
+                <img src="/gmod.jpg" alt="Garry's Mod">
             </div>
             <div class="game-name">Garry's Mod</div>
         </div>
         <div class="game-card glass">
             <div class="game-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Minecraft_logo.svg" alt="Minecraft" style="background:#1b1b1b; padding:10px;">
+                <img src="/minecraft.jpg" alt="Minecraft">
             </div>
             <div class="game-name">Minecraft</div>
         </div>
@@ -658,6 +721,30 @@
                 <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/3241660/header.jpg" alt="R.E.P.O.">
             </div>
             <div class="game-name">R.E.P.O.</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="media">
+    <div class="section-title">Музыка</div>
+    <h2>Что послушать.</h2>
+    <p>Переключай между своими треками и YouTube-подборкой.</p>
+
+    <div class="media-switch">
+        <button id="btnMusic" class="active" onclick="switchMedia('music')">Музыка</button>
+        <button id="btnYoutube" onclick="switchMedia('youtube')">YouTube</button>
+    </div>
+
+    <div class="video-wrap glass" id="youtubeBox" style="display:none;">
+        <iframe id="ytFrame" class="video-frame"
+                src=""
+                title="YouTube video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+        <div class="media-switch" style="margin-top:16px;">
+            <button onclick="prevVideo()">⏮</button>
+            <button onclick="nextVideo()">⏭</button>
         </div>
     </div>
 </section>
@@ -695,21 +782,26 @@
 
 <div class="music-bar">
     <button class="nav-btn" onclick="prevTrack()">⏮</button>
-    <div class="wave">
-        <i></i><i></i><i></i><i></i><i></i>
-    </div>
+    <canvas id="visualizer" width="56" height="18"></canvas>
     <div class="track" id="trackName">Артур Додепович - Если Хочешь Депнуть</div>
     <div class="time" id="trackTime">0:00 / 2:38</div>
     <button id="musicToggle" onclick="toggleMusic()">⏸</button>
     <button class="nav-btn" onclick="nextTrack()">⏭</button>
+    <div class="volume-box">
+        <span>🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+    </div>
 </div>
 
-<audio id="bgAudio" src="music.m4a" autoplay></audio>
+<audio id="bgAudio" src="music.m4a" autoplay crossorigin="anonymous"></audio>
 <script>
     const audio = document.getElementById('bgAudio');
     const toggleBtn = document.getElementById('musicToggle');
     const timeEl = document.getElementById('trackTime');
     const trackEl = document.getElementById('trackName');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const canvas = document.getElementById('visualizer');
+    const ctx = canvas.getContext('2d');
 
     const playlist = [
         { src: 'music.m4a', title: 'Артур Додепович - Если Хочешь Депнуть', duration: 158 },
@@ -721,7 +813,61 @@
         { src: 'music7.m4a', title: 'Лололошка - Новое Поколение', duration: 174 }
     ];
 
+    const videos = [
+        'eNPBIeTITJM',
+        'IiHFnmI8pxg',
+        'laV48pHAIRU'
+    ];
+
     let currentIndex = 0;
+    let currentVideo = 0;
+
+    let audioCtx, analyser, source;
+    let dataArray;
+
+    function initAudioAnalyzer() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source = audioCtx.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+        drawVisualizer();
+    }
+
+    function drawVisualizer() {
+        requestAnimationFrame(drawVisualizer);
+        if (!analyser) return;
+
+        analyser.getByteFrequencyData(dataArray);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const barWidth = 2;
+        const gap = 1;
+        const bars = Math.floor(canvas.width / (barWidth + gap));
+        const step = Math.floor(dataArray.length / bars);
+
+        for (let i = 0; i < bars; i++) {
+            let sum = 0;
+            for (let j = 0; j < step; j++) {
+                sum += dataArray[i * step + j];
+            }
+            const avg = sum / step;
+            const barHeight = (avg / 255) * canvas.height;
+            const x = i * (barWidth + gap);
+            const y = canvas.height - barHeight;
+
+            const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+            grad.addColorStop(0, '#7dd3fc');
+            grad.addColorStop(1, '#8b5cf6');
+            ctx.fillStyle = grad;
+
+            ctx.fillRect(x, y, barWidth, barHeight);
+        }
+    }
 
     function formatTime(s) {
         if (!isFinite(s)) return '0:00';
@@ -751,8 +897,45 @@
     function prevTrack() { playIndex(currentIndex - 1); }
 
     function toggleMusic() {
+        if (!audioCtx) initAudioAnalyzer();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         if (audio.paused) audio.play().then(updateUI).catch(() => {});
         else { audio.pause(); updateUI(); }
+    }
+
+    volumeSlider.addEventListener('input', () => {
+        audio.volume = parseFloat(volumeSlider.value);
+    });
+
+    function switchMedia(mode) {
+        const ytBox = document.getElementById('youtubeBox');
+        const btnMusic = document.getElementById('btnMusic');
+        const btnYoutube = document.getElementById('btnYoutube');
+        const ytFrame = document.getElementById('ytFrame');
+
+        if (mode === 'youtube') {
+            audio.pause();
+            updateUI();
+            ytBox.style.display = 'block';
+            btnMusic.classList.remove('active');
+            btnYoutube.classList.add('active');
+            ytFrame.src = 'https://www.youtube.com/embed/' + videos[currentVideo] + '?autoplay=1';
+        } else {
+            ytFrame.src = '';
+            ytBox.style.display = 'none';
+            btnMusic.classList.add('active');
+            btnYoutube.classList.remove('active');
+        }
+    }
+
+    function nextVideo() {
+        currentVideo = (currentVideo + 1) % videos.length;
+        document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + videos[currentVideo] + '?autoplay=1';
+    }
+
+    function prevVideo() {
+        currentVideo = (currentVideo - 1 + videos.length) % videos.length;
+        document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + videos[currentVideo] + '?autoplay=1';
     }
 
     audio.addEventListener('ended', () => nextTrack());
@@ -761,7 +944,9 @@
     audio.addEventListener('pause', updateUI);
 
     function startAudio() {
-        audio.volume = 0.5;
+        audio.volume = parseFloat(volumeSlider.value);
+        initAudioAnalyzer();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         audio.play().then(updateUI).catch(() => {});
     }
 
